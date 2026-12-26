@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIA-Absensi | Sistem Informasi Absensi Mahasiswa</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#1f2937}
+    .layout{display:flex;min-height:100vh}
+    aside{width:245px;background:#142b4a;color:#fff;padding:25px 18px;flex-shrink:0}
+    .brand{font-size:19px;font-weight:700;line-height:1.4;margin-bottom:35px}
+    .brand small{display:block;font-size:11px;font-weight:400;color:#b9c9dc;margin-top:4px}
+    nav a{display:block;color:#dce7f3;text-decoration:none;padding:12px 14px;border-radius:8px;margin:6px 0;font-size:14px}
+    nav a.active,nav a:hover{background:#24466f;color:#fff}
+    main{flex:1;min-width:0;padding:28px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+    header h1{font-size:24px}
+    header p{color:#718096;font-size:13px;margin-top:6px}
+    .user{background:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 2px 10px #142b4a0c}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 3px 14px #142b4a0b}
+    .card span{font-size:13px;color:#718096}
+    .card strong{display:block;font-size:27px;margin-top:12px;color:#18395f}
+    .section{background:#fff;border-radius:12px;padding:20px;box-shadow:0 3px 14px #142b4a0b;margin-bottom:20px}
+    .section h2{font-size:17px;margin-bottom:16px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:600px}
+    th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #edf1f5;font-size:13px}
+    th{color:#64748b;background:#f8fafc;font-weight:600}
+    .status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    .hadir{background:#dcfce7;color:#15803d}.izin{background:#fef3c7;color:#a16207}
+    .sakit{background:#dbeafe;color:#1d4ed8}.alpha{background:#fee2e2;color:#b91c1c}
+    .note{font-size:12px;color:#718096;line-height:1.6}
+    footer{font-size:12px;color:#94a3b8;text-align:center;padding:12px}
+    @media(max-width:900px){aside{width:205px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.layout{display:block}aside{width:100%;padding:16px}.brand{margin-bottom:12px}nav{display:flex;overflow-x:auto;gap:5px}nav a{white-space:nowrap;margin:0;padding:9px 11px}main{padding:18px}header{align-items:flex-start;flex-direction:column}.cards{gap:10px}.card{padding:15px}.card strong{font-size:23px}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">SIA-ABSENSI<small>Sistem Informasi Absensi Mahasiswa</small></div>
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#mahasiswa">Data Mahasiswa</a>
+      <a href="#dosen">Data Dosen</a>
+      <a href="#jadwal">Jadwal Kuliah</a>
+      <a href="#absensi">Data Absensi</a>
+      <a href="#rekap">Rekap Kehadiran</a>
+    </nav>
+  </aside>
+
+  <main id="dashboard">
+    <header>
+      <div>
+        <h1>Dashboard</h1>
+        <p>Selamat datang di Sistem Informasi Absensi Mahasiswa</p>
+      </div>
+      <div class="user">Administrator Sistem</div>
+    </header>
+
+    <section class="cards">
+      <div class="card"><span>Total Mahasiswa</span><strong>6</strong></div>
+      <div class="card"><span>Total Dosen</span><strong>3</strong></div>
+      <div class="card"><span>Mata Kuliah</span><strong>3</strong></div>
+      <div class="card"><span>Jadwal Kuliah</span><strong>4</strong></div>
+    </section>
+
+    <section class="section" id="absensi">
+      <h2>Riwayat Absensi Terbaru</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No.</th><th>NIM</th><th>Nama Mahasiswa</th><th>Tanggal</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>2301001</td><td>Andi Pratama</td><td>01-12-2026</td><td><span class="status hadir">Hadir</span></td></tr>
+            <tr><td>2</td><td>2301002</td><td>Budi Setiawan</td><td>01-12-2026</td><td><span class="status izin">Izin</span></td></tr>
+            <tr><td>3</td><td>2301003</td><td>Citra Lestari</td><td>01-12-2026</td><td><span class="status sakit">Sakit</span></td></tr>
+            <tr><td>4</td><td>2301004</td><td>Dinda Permata</td><td>01-12-2026</td><td><span class="status alpha">Alpha</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="jadwal">
+      <h2>Jadwal Perkuliahan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hari</th><th>Waktu</th><th>Mata Kuliah</th><th>Kelas</th><th>Ruangan</th></tr></thead>
+          <tbody>
+            <tr><td>Senin</td><td>08.00–10.30</td><td>Pemrograman Web Lanjut</td><td>TI-4A</td><td>Lab Komputer 1</td></tr>
+            <tr><td>Selasa</td><td>10.30–13.00</td><td>Basis Data Terdistribusi</td><td>TI-4A</td><td>Ruang B-204</td></tr>
+            <tr><td>Rabu</td><td>13.00–15.30</td><td>Pemrograman Web Lanjut</td><td>TI-4B</td><td>Lab Komputer 2</td></tr>
+            <tr><td>Kamis</td><td>08.00–10.30</td><td>Analisis Proses Bisnis</td><td>SI-2A</td><td>Ruang A-102</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="mahasiswa">
+      <h2>Informasi Sistem</h2>
+      <p class="note">Halaman ini merupakan tampilan awal (frontend statis). Data contoh ditampilkan mengikuti sebagian data awal pada database SIA-Absensi. Untuk login sungguhan, membaca data MySQL, menambah atau mengubah data, diperlukan backend PHP dan koneksi database.</p>
+    </section>
+    <div id="dosen"></div><div id="rekap"></div>
+    <footer>© 2026 SIA-Absensi | Sistem Informasi Absensi Mahasiswa</footer>
+  </main>
+</div>
+</body>
+</html>
